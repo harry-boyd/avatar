@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BEEF Avatar Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside class="panel">
+        <h1 class="title">
+            <span class="title-brand">BEEF</span>
+            <span class="title-sub">Avatar Builder</span>
+        </h1>
+
+        <form class="controls" id="controls" autocomplete="off">
+            <label class="field">
+                <span class="field-label">First name:</span>
+                <input type="text" id="firstName" placeholder="Type here..." spellcheck="false">
+            </label>
+
+            <label class="field">
+                <span class="field-label">Last name:</span>
+                <input type="text" id="lastName" placeholder="Type here..." spellcheck="false">
+            </label>
+
+            <!-- Width sliders: hidden for now (letters auto-fit), but still drive the
+                 render. Remove the `hidden` attributes to bring them back. -->
+            <label class="field" hidden>
+                <span class="field-label">Adjust top letter width:</span>
+                <input type="range" id="topWidth" min="1" max="1000" step="1" value="1000">
+            </label>
+
+            <label class="field" hidden>
+                <span class="field-label">Adjust bottom letter width:</span>
+                <input type="range" id="bottomWidth" min="1" max="1000" step="1" value="1000">
+            </label>
+        </form>
+
+        <button type="button" class="download" id="download">Download PNG</button>
+    </aside>
+
+    <main class="preview">
+        <canvas id="avatar" class="avatar" width="800" height="800" aria-label="Avatar preview"></canvas>
+        <p class="name" id="displayName">Beefy Boy</p>
+        <p class="email" id="displayEmail">beefy@beef.work</p>
+    </main>
+
+    <script src="glyphs.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

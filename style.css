@@ -1,0 +1,258 @@
+:root {
+    --brown: #311D11;
+    --darkBrown: #1F1200;
+    --orange: #FC5517;
+    --green: greenyellow;
+    --offwhite: #F5F5F5;
+    --silver: #9D9D9D;
+    --grey: #444444;
+
+    --sf: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Pro", system-ui, "Helvetica Neue", Arial, sans-serif;
+    --gutter: 12px;
+}
+
+@font-face {
+    font-family: "Neue Haas Grotesk Display";
+    src: url("fonts/NeueHaasGroteskDisplay-75Bold.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    gap: var(--gutter);
+    padding: var(--gutter);
+    background: var(--offwhite);
+    font-family: var(--sf);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Settings panel ---------- */
+
+.panel {
+    flex: 0 0 280px;
+    display: flex;
+    flex-direction: column;
+    padding: 19px;
+    background: var(--brown);
+    overflow-y: auto;
+}
+
+.title {
+    margin: 0 0 70px;
+    font-family: "Neue Haas Grotesk Display", var(--sf);
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+}
+
+.title span {
+    display: block;
+}
+
+.title-brand {
+    color: var(--orange);
+}
+
+.title-sub {
+    color: color-mix(in srgb, var(--orange) 62%, var(--brown));
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+    margin-bottom: 30px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field-label {
+    color: var(--silver);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+input[type="text"] {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 0;
+    background: var(--darkBrown);
+    color: var(--offwhite);
+    font: 500 15px var(--sf);
+    outline: none;
+    transition: box-shadow 0.15s;
+}
+
+input[type="text"]::placeholder {
+    color: var(--silver);
+}
+
+input[type="text"]:focus {
+    box-shadow: inset 0 0 0 1.5px var(--orange);
+}
+
+/* Range slider: orange fill up to the thumb, grey after */
+input[type="range"] {
+    --fill: 100%;
+    width: 100%;
+    height: 15px;
+    margin: 0;
+    background: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+    height: 9px;
+    background: linear-gradient(to right, var(--orange) var(--fill), var(--grey) var(--fill));
+}
+
+input[type="range"]::-moz-range-track {
+    height: 9px;
+    background: var(--grey);
+}
+
+input[type="range"]::-moz-range-progress {
+    height: 9px;
+    background: var(--orange);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    margin-top: -2.5px;
+    border: 0;
+    border-radius: 0;
+    background: var(--silver);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 0;
+    border-radius: 0;
+    background: var(--silver);
+}
+
+input[type="range"]:focus-visible {
+    outline: 1.5px solid var(--orange);
+    outline-offset: 3px;
+}
+
+.download {
+    margin-top: auto;
+    width: 100%;
+    height: 41px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--green);
+    color: var(--darkBrown);
+    font: 600 15px var(--sf);
+    cursor: pointer;
+    transition: filter 0.15s;
+}
+
+.download:hover {
+    filter: brightness(1.06);
+}
+
+.download:active {
+    filter: brightness(0.94);
+}
+
+/* ---------- Preview ---------- */
+
+.preview {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    text-align: center;
+}
+
+.avatar {
+    width: 188px;
+    height: 188px;
+    border-radius: 50%;
+}
+
+.name {
+    margin: 15px 0 0;
+    color: var(--grey);
+    font-size: 58px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+}
+
+.email {
+    margin: 3px 0 0;
+    color: color-mix(in srgb, var(--silver) 50%, var(--offwhite));
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+    body {
+        --gutter: 16px;
+        flex-direction: column-reverse;
+        height: auto;
+    }
+
+    .panel {
+        flex-basis: auto;
+    }
+
+    .title {
+        margin-bottom: 32px;
+    }
+
+    .download {
+        margin-top: 0;
+    }
+
+    .preview {
+        padding-block: 40px;
+    }
+
+    .name {
+        font-size: 36px;
+    }
+
+    .email {
+        font-size: 20px;
+    }
+}
